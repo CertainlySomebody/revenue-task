@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Modules\Invoice\Domain\Entity;
+
+use Doctrine\ORM\Mapping\Column;
+use Doctrine\ORM\Mapping\Entity;
+use Doctrine\ORM\Mapping\Id;
+use Doctrine\ORM\Mapping\Table;
+
+#[Entity]
+#[Table(name: 'payment')]
+class Payment
+{
+	#[Id]
+	#[Column(name: "id", type: "string", length: 36, nullable: false, options: ["fixed" => true])]
+	private string $id;
+
+	#[Column(name: "customer_id", type: "string", length: 36, nullable: false, options: ["fixed" => true])]
+	private string $customerId;
+
+	#[Column(name: "amount", type: "string", length: 255, nullable: false)]
+	private string $amount;
+
+	#[Column(name: "currency", type: "string", length: 3, nullable: false)]
+	private string $currency;
+}

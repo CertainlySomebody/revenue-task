@@ -1,0 +1,28 @@
+sync:
+    defaults:
+        ignore:
+            paths:
+                - '*.deptrac.cache'
+                - '/vendor/*'
+                - '!/vendor/.gitkeep'
+                - '/vendor-bin/*'
+                - '!/vendor-bin/.gitkeep'
+        configurationBeta:
+            permissions:
+                defaultOwner: ubuntu
+                defaultGroup: ubuntu
+                defaultFileMode: 0644
+                defaultDirectoryMode: 0755
+    revenue-recruitment:
+        alpha: .
+        beta: "ubuntu@172.31.7.123:/home/ubuntu/projects/revenue-recruitment"
+    revenue-recruitment-vendor:
+        alpha: ./vendor
+        beta: "ubuntu@172.31.7.123:/home/ubuntu/projects/revenue-recruitment/vendor"
+        watch:
+            pollingInterval: 60
+    revenue-recruitment-vendor-bins:
+        alpha: ./vendor-bin
+        beta: "ubuntu@172.31.7.123:/home/ubuntu/projects/revenue-recruitment/vendor-bin"
+        watch:
+            pollingInterval: 60
