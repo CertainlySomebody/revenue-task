@@ -3,29 +3,37 @@
 namespace App\Modules\Invoice\Domain\Service;
 
 use Symfony\Component\Intl\Currencies;
+use Symfony\Component\Validator\Constraints\Currency;
+use Symfony\Component\Validator\Validation;
 
 class PaymentValidator
 {
+    /**
+     * @param array{amount: string|int|float, currency: string, customer_id: string} $data
+     */
     public function isValid(array $data): bool
     {
-        if (!isset($data['amount']) || !is_numeric($data['amount']) || $data['amount'] < 0) {
-            return false;
-        }
+        return $this->hasRequiredKeys($data)
+            && $this->isAmountValid($data['amount'])
+            && $this->isCurrencyValid($data['currency']);
+    }
 
-        if (!isset($data['currency']) || !preg_match('/^[A-Z]{3}$/', $data['currency'])) {
-            return false;
-        }
+    private function hasRequiredKeys(array $data): bool
+    {
+        return isset($data['amount'], $data['currency'], $data['customer_id']);
+    }
 
-        // ISO 4217 validation
-        if (!in_array($data['currency'], Currencies::getCurrencyCodes())) {
-            return false;
-        }
+    private function isAmountValid(string|int|float $amount): bool
+    {
+        return filter_var($amount, FILTER_VALIDATE_FLOAT) !== false
+            && (float) $amount >= 0;
+    }
 
-        // if currency exists in Intl\Currencies
-        if (!Currencies::exists($data['currency'])) {
-            return false;
-        }
+    private function isCurrencyValid(string $currency): bool
+    {
+        $validator = Validation::createValidator();
+        $violations = $validator->validate($currency, new Currency());
 
-        return true;
+        return $violations->count() === 0;
     }
 }
