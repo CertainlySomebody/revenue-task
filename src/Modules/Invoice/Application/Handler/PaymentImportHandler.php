@@ -22,7 +22,7 @@ class PaymentImportHandler
         $i = 0;
 
         foreach ($command->data as $record) {
-            if (!is_array($record) || empty($record)) {
+            if (!is_array($record) || $record === []) {
                 continue;
             }
 

@@ -2,16 +2,16 @@
 
 namespace App\Modules\Invoice\Contract;
 
-final class CustomerBalance
+final readonly class CustomerBalance
 {
     /**
      * @param array<Money> $balances
      * @param array<Invoice> $invoices
      */
     public function __construct(
-        private readonly string $customerId,
-        private readonly array $balances,
-        private readonly array $invoices,
+        private string $customerId,
+        private array $balances,
+        private array $invoices,
     ) {
     }
 

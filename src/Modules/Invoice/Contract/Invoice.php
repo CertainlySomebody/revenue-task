@@ -2,12 +2,12 @@
 
 namespace App\Modules\Invoice\Contract;
 
-final class Invoice implements \JsonSerializable
+final readonly class Invoice implements \JsonSerializable
 {
     public function __construct(
-        private readonly string $id,
-        private readonly Money $gross,
-        private readonly string $number,
+        private string $id,
+        private Money $gross,
+        private string $number,
     ) {
     }
 

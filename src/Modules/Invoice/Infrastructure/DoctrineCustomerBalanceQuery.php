@@ -26,7 +26,7 @@ class DoctrineCustomerBalanceQuery implements CustomerBalanceQuery
             ->from(PaymentEntity::class, 'p')
             ->groupBy('p.customerId, p.currency');
 
-        if (!empty($customerIds)) {
+        if ($customerIds !== []) {
             $paymentQuery->where('p.customerId in (:customerIds)')
                 ->setParameter('customerIds', $customerIds);
         }
@@ -39,7 +39,7 @@ class DoctrineCustomerBalanceQuery implements CustomerBalanceQuery
             ->from(InvoiceEntity::class, 'i')
             ->groupBy('i.customerId, i.currency');
 
-        if (!empty($customerIds)) {
+        if ($customerIds !== []) {
             $invoiceQuery->where('i.customerId in (:customerIds)')
                 ->setParameter('customerIds', $customerIds);
         }
@@ -51,7 +51,7 @@ class DoctrineCustomerBalanceQuery implements CustomerBalanceQuery
             ->select('i.id, i.customerId, i.currency, i.grossAmount, i.number')
             ->from(InvoiceEntity::class, 'i');
 
-        if (!empty($customerIds)) {
+        if ($customerIds !== []) {
             $invoiceDetailsQuery->where('i.customerId in (:customerIds)')
                 ->setParameter('customerIds', $customerIds);
         }
@@ -98,11 +98,11 @@ class DoctrineCustomerBalanceQuery implements CustomerBalanceQuery
                 );
             }
 
-            $result[] = [new CustomerBalance(
+            $result[] = new CustomerBalance(
                 customerId: $customerId,
                 balances: $balances,
                 invoices: $data['invoice_list'] ?? [],
-            )];
+            );
         }
 
         return $result;

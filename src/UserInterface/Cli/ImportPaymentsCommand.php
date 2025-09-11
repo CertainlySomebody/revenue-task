@@ -11,7 +11,7 @@ final class ImportPaymentsCommand extends AbstractImportCommand
 	protected static $defaultName = 'import:payments';
 
     public function __construct(
-        private MessageBusInterface $bus
+        private readonly MessageBusInterface $bus
     ) {
         parent::__construct();
     }
@@ -19,7 +19,9 @@ final class ImportPaymentsCommand extends AbstractImportCommand
     protected function processFile(string $csvPath): void
 	{
         $csv = Reader::createFromPath($csvPath);
-        $csv->setHeaderOffset(0); // consider first line as a header
+
+        // consider first line as a header
+        $csv->setHeaderOffset(0);
         $records = $csv->getRecords();
 
         $batch = [];
@@ -34,7 +36,7 @@ final class ImportPaymentsCommand extends AbstractImportCommand
             }
         }
 
-        if (!empty($batch)) {
+        if ($batch !== []) {
             $this->bus->dispatch(new PaymentImport($batch));
         }
 	}
