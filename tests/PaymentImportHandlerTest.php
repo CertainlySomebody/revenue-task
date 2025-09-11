@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace App\Tests;
+
 use App\Modules\Invoice\Application\Command\PaymentImport;
 use App\Modules\Invoice\Domain\Entity\Payment;
 use App\Modules\Invoice\Domain\Service\PaymentValidator;
