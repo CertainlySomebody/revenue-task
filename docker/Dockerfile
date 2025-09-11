@@ -1,4 +1,4 @@
-FROM php:8.1-cli
+FROM php:8.4-cli
 RUN apt-get update -y && apt-get install -y \
     git \
     libzip-dev \
