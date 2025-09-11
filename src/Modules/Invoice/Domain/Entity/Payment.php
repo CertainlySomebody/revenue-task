@@ -18,12 +18,12 @@ class Payment
 	#[Column(name: "id", type: "string", length: 36, nullable: false, options: ["fixed" => true])]
 	private string $id;
 
-	#[Column(name: "customer_id", type: "string", length: 36, nullable: false, options: ["fixed" => true])]
-	private string $customerId;
-
-	#[Column(name: "amount", type: "string", length: 255, nullable: false)]
-	private string $amount;
-
-	#[Column(name: "currency", type: "string", length: 3, nullable: false)]
-	private string $currency;
+    public function __construct(
+        #[Column(name: "customer_id", type: "string", length: 36, nullable: false, options: ["fixed" => true])]
+        private string $customerId,
+        #[Column(name: "amount", type: "string", length: 255, nullable: false)]
+        private readonly string $amount,
+        #[Column(name: "currency", type: "string", length: 3, nullable: false)]
+        private readonly string $currency
+    ) {}
 }

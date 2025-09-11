@@ -18,7 +18,6 @@ class PaymentImportHandler
 
     public function __invoke(PaymentImport $command): void
     {
-        echo 'Received '. count($command->data) .' records in message'.PHP_EOL;
         $batch = 20;
         $i = 0;
 
@@ -31,10 +30,11 @@ class PaymentImportHandler
                 continue;
             }
 
-            $payment = new Payment();
-            $payment->setCustomerId($record['customer_id']);
-            $payment->setAmount($record['amount']);
-            $payment->setCurrency($record['currency']);
+            $payment = new Payment(
+                customerId: $record["customer_id"],
+                amount: $record["amount"],
+                currency: $record["currency"],
+            );
 
             $this->em->persist($payment);
 
