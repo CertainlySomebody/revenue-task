@@ -1,78 +1,127 @@
-## Docplanner - Revenue recruitment task
+# Customer Payment Importer & Simple Balance Api
 
-### Goal
+Simple application that imports customer payments from CSV files using Symfony Messenger, validates and stores them in database, and provides a JSON API to show customer balances.
 
-The goal of the task is to load data from .csv files, store them in database and then create an API endpoint that returns customers balance report.
+---
+## Features
+- CSV payment import via CLI
+- Batch processing with Symfony Messenger (async)
+- Payment validation rules (amount and currency format)
+- Doctrine ORM for persistence in database
+- Application / Domain / Infrastructure architecture
+- JSON API for customer balance report
 
-#### Part I
-There's a file in `storage` directory, `payments.csv`. It contains data which needs to be stored in `payment` table.
-In this part your job is to properly validate and store data from `payments.csv`. 
+---
+## Requirements
+- PHP 8.4
+- Symfony 7.3
+- Composer
+- Doctrine ORM
+- Messenger Component
+- league/csv
 
-- Amount cannot be negative.
-- Currency should be in ISO 4217 format.
-- If you think there should be validation of additional conditions, add them.
-- Keep in mind that import can be made for very large files.
+---
+## CSV Format
+Place the file at `/storage` folder with format:
 
-We've prepared a boilerplate to make it easier. Implement method `processFile` in `ImportPaymentsCommand`. 
+```csv
+id,currency,amount,customer_id
+819325e5-6fe8-4c44-832b-ee614b98d098,EUR,3815.78,fedbcfc1-2b87-4a57-99c7-ad02b120d057
+08285389-bca2-4b44-8b8a-7a762585abc1,EUR,1012.25,fea1b900-cf3f-4112-95c3-d0019e626712
+7cb231ef-0c8a-4d59-a345-7a72cd323265,EUR,1762.76,e69494f2-9ca1-49db-95bc-59d6bd585a84
+```
 
-#### Part II
-Implement API endpoint in `CustomerController` which will return json with customers balance report.
+- `amount` must be not negative
+- `currency` must be in ISO 4217 format
 
-- APi should be able to return report for many customers, by default for all.
-- Keep in mind that there are more than one currency in invoice and payment table.
-- Balance for customer is difference of payment amount sum and invoice gross amount sum. `balance = sum(payment.amount) - sum(invoice.gross)`
+---
+## Testing
+```bash
+./vendor/bin/phpunit
+```
 
-We've prepared a boilerplate to make it easier. Implement method `get` in `DoctrineCustomerBalanceQuery`.
+---
+## Import Process
+```bash
+php bin/console import:payments
+```
 
-Example response below:
+Start message consumer:
+
+```bash
+php bin/console messenger:consume async_commands
+```
+
+Records will be validated, persisted in batches, and stored in `payment` table.
+
+---
+## API Endpoint
+Once implemented, the API will provide:
+```http
+GET /api/customers/balances
+```
+
+---
+## Example response
+
 ```json
-[
   {
-    "customerId": "id1",
+    "customerId": "002b372a-2e0d-454e-ae9b-5b3c8e15a9fa",
     "balances": [
       {
-        "amount": "-100.34",
-        "currency": "PLN"
+        "amount": "0.00",
+        "currency": "EUR"
       },
       {
-        "amount": "200.12",
-        "currency": "EUR"
+        "amount": "-1094.81",
+        "currency": "PLN"
       }
     ],
     "invoices": [
       {
-        "id": "id2",
+        "id": "0aad8446-29af-4cb6-b24c-cc9e2aab3fdf",
         "gross": {
-          "amount": "200.12",
+          "amount": "1094.81",
+          "currency": "PLN"
+        },
+        "number": "DP/2021/11/03/91269065"
+      },
+      {
+        "id": "7ec1d8d5-741f-44cf-8306-9b7668030c57",
+        "gross": {
+          "amount": "2085.06",
           "currency": "EUR"
-        }, 
-        "number": "123"
+        },
+        "number": "DP/2022/08/08/47114764"
+      },
+      {
+        "id": "b3eccb1c-871f-4712-94e7-ff06eadbe8be",
+        "gross": {
+          "amount": "3456.83",
+          "currency": "EUR"
+        },
+        "number": "DP/2018/11/03/57350901"
       }
     ]
-  }
-]
+  },
 ```
 
-#### Additional information
-- If you see places that can be improved or refactored, feel free to do so. You don't have to implement the code, leave us a comment telling us what you would change and how.
-- We expect You will implement it as `production ready`. That is, you will make every effort to limit the impact of unexpected production conditions.
-- As with any software, an added advantage will be the ease of making changes and maintaining the application in the future.
-- Bug less release is a factor which ensures that we sleep well at night. Tests are a good way to achieve it. We expect you to write tests for the code you write.
-- Feel free to make any changes in database or prepared code.
-- If you have any questions regarding the task, don't hesitate to ask.  
+---
 
-Good luck! :)
+## Tooling
+- `phpstan/phpstan` (static analysis)
+- `rector/rector` (code upgrade)
+- `phpunit/phpunit` (tests)
 
+---
+## Install dependencies
 
-### Technicals and tips
-- Repository is based on PHP 8.1 and Symfony 6.1.
-- PHPUnit version is 10.0.19.
-- Some tools which we think can be useful are pre-installed, feel free to use them and add any that are missing.
+```bash
+composer install
+```
 
-### Installation
+---
 
-The project is dockerized and configured to work with docker-compose
-- to run the container, use `docker-compose up -d`
-- after a while, the app should be accessible on `http://localhost:3160`
-- use `make db` to set up database
-- use `make messenger` to set up symfony messenger
+## License
+
+MIT License — you're free to use and modify.
