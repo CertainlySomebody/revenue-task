@@ -2,6 +2,7 @@
 
 namespace App\Modules\Invoice\Domain\Entity;
 
+use Doctrine\ORM\Mapping as ORM;
 use Doctrine\ORM\Mapping\Column;
 use Doctrine\ORM\Mapping\Entity;
 use Doctrine\ORM\Mapping\Id;
@@ -12,6 +13,8 @@ use Doctrine\ORM\Mapping\Table;
 class Payment
 {
 	#[Id]
+    #[ORM\GeneratedValue(strategy: "CUSTOM")]
+    #[ORM\CustomIdGenerator(class: 'doctrine.uuid_generator')]
 	#[Column(name: "id", type: "string", length: 36, nullable: false, options: ["fixed" => true])]
 	private string $id;
 
