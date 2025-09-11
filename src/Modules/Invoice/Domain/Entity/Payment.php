@@ -21,11 +21,11 @@ class Payment
 
     public function __construct(
         #[Column(name: "customer_id", type: "string", length: 36, nullable: false, options: ["fixed" => true])]
-        private readonly string $customerId,
+        private string $customerId,
         #[Column(name: "amount", type: "string", length: 255, nullable: false)]
-        private readonly string $amount,
+        private string $amount,
         #[Column(name: "currency", type: "string", length: 3, nullable: false)]
         #[Assert\Currency(message: "Currency code is invalid {{ value }}")]
-        private readonly string $currency
+        private string $currency
     ) {}
 }

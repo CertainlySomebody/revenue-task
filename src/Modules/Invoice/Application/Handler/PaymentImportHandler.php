@@ -12,8 +12,8 @@ use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 class PaymentImportHandler
 {
     public function __construct(
-        private EntityManagerInterface $em,
-        private PaymentValidator $paymentValidator,
+        private readonly EntityManagerInterface $em,
+        private readonly PaymentValidator $paymentValidator,
     ) {}
 
     public function __invoke(PaymentImport $command): void
