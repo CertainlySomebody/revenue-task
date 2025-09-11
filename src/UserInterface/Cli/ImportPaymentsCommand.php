@@ -4,11 +4,16 @@ namespace App\UserInterface\Cli;
 
 use App\Modules\Invoice\Application\Command\PaymentImport;
 use League\Csv\Reader;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Messenger\MessageBusInterface;
 
+#[AsCommand(
+    name: 'import:payments',
+    description: 'Import payments from CSV file',
+)]
 final class ImportPaymentsCommand extends AbstractImportCommand
 {
-	protected static $defaultName = 'import:payments';
+	protected static string $defaultName = 'import:payments';
 
     public function __construct(
         private readonly MessageBusInterface $bus
