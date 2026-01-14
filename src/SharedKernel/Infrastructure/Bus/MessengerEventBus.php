@@ -10,10 +10,10 @@ use App\SharedKernel\Domain\Bus\EventBus;
 use Symfony\Component\Messenger\Envelope;
 use Symfony\Component\Messenger\MessageBusInterface;
 
-final class MessengerEventBus implements EventBus
+final readonly class MessengerEventBus implements EventBus
 {
 	public function __construct(
-		private readonly MessageBusInterface $eventBus
+		private MessageBusInterface $eventBus
 	) {
 	}
 

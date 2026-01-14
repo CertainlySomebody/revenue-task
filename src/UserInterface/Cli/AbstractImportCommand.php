@@ -47,7 +47,6 @@ abstract class AbstractImportCommand extends Command
 
 		$this->processFile($csvPath);
 
-
 		return Command::SUCCESS;
 	}
 

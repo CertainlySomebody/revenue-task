@@ -30,3 +30,4 @@ framework:
             'App\SharedKernel\Domain\Bus\Event': sync
             'App\SharedKernel\Domain\Bus\AsyncCommand': async_commands
             'App\SharedKernel\Domain\Bus\AsyncEvent': async_events
+            'App\Modules\Invoice\Application\Command\PaymentImport': async_commands

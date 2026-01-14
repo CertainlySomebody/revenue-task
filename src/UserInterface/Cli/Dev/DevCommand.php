@@ -11,7 +11,7 @@ final class DevCommand extends Command
 	protected static $defaultName = 'dev:test';
 
 	public function __construct(
-		private string $appEnv,
+		private readonly string $appEnv,
 	) {
 		parent::__construct(self::$defaultName);
 	}
@@ -20,7 +20,8 @@ final class DevCommand extends Command
 	{
 	}
 
-	public function isEnabled(): bool
+	#[\Override]
+    public function isEnabled(): bool
 	{
 		return 'dev' === $this->appEnv;
 	}
